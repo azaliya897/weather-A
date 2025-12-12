@@ -1,0 +1,56 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #06283d; /* цвет из Figma */
+    color: #333;
+    text-align: center;
+    padding: 40px;
+}
+
+.search-box {
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    border: none;
+    padding: 8px;
+    width: 250px;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.error {
+    color: #ff3b3b;
+    margin-bottom: 20px;
+}
+
+.weather {
+    background: rgba(255, 255, 255, 0.274);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.forecast {
+    margin-top: 10px;
+}
+
+.forecast div {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

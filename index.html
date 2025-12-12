@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода 🌤️</title>
+    
+    <!-- Иконка сайта в виде эмодзи 🌤️ (БЕЗ ФАЙЛОВ!) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="search-box">
+    <input id="cityInput" type="text" placeholder="Введите город">
+    <button id="searchBtn" type="button">🔍</button>
+</div>
+
+<div id="errorBox" class="error"></div>
+
+<div id="weatherBox" class="weather" style="display:none;">
+    <h2 id="cityName"></h2>
+    <p id="temp"></p>
+    <p id="desc"></p> <!-- здесь будет описание + эмоджи -->
+    
+    <h3>Прогноз на 3 дня:</h3>
+    <div id="forecast" class="forecast"></div>
+</div>
+
+<script src="main.js"></script>
+<script>
+const weatherIcons = {
+    "Clear": "☀️",
+    "Clouds": "☁️",
+    "Rain": "🌧️",
+    "Drizzle": "🌦️",
+    "Thunderstorm": "⛈️",
+    "Snow": "❄️",
+    "Mist": "🌫️",
+    "Fog": "🌫️"
+};
+
+// Пример использования при получении данных
+function showWeather(data) {
+    document.getElementById("weatherBox").style.display = "block";
+    document.getElementById("cityName").textContent = data.name;
+    document.getElementById("temp").textContent = Math.round(data.main.temp) + "°C";
+    const mainWeather = data.weather[0].main;
+    const emoji = weatherIcons[mainWeather] || "";
+    document.getElementById("desc").textContent = data.weather[0].description + " " + emoji;
+}
+</script>
+
+</body>
+</html>
